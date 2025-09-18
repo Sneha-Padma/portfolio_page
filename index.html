@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editkaro.in Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<!-- ✅ Splash Screen -->
+<div id="splash">
+  <h1>Loading...</h1>
+</div>
+
+<body>
+
+  
+
+  <!-- ✅ Header -->
+  <header>
+    <h1>Editkaro.in</h1>
+    <div class="menu-toggle" id="menuToggle">☰</div>
+    <nav id="navMenu">
+      <button data-filter="all" aria-pressed="true">All</button>
+      <button data-filter="short" aria-pressed="false">Short-form</button>
+      <button data-filter="gaming" aria-pressed="false">Gaming</button>
+      <button data-filter="anime" aria-pressed="false">Anime</button>
+    </nav>
+  </header>
+
+  <!-- ✅ Hero Section -->
+  <section class="hero">
+    <video autoplay muted loop class="bg-video">
+      <source src="videos/intro.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-content">
+      <h1 class="animated-text">Crafting Visual Magic for the Digital World</h1>
+      <p>Welcome to Editkaro.in — where creativity meets precision.</p>
+    </div>
+  </section>
+  <div class="cursor"></div>
+
+  <!-- ✅ Main Content -->
+  <main>
+    <section class="video-gallery">
+    <div class="video-card" data-category="short">
+      <button class="close-btn">✖</button>
+        <video src="videos/short1.mp4" muted loop preload="metadata"></video>
+        <p>Short-form Video 1</p>
+      </div>
+      <div class="video-card" data-category="gaming">
+        <button class="close-btn">✖</button>
+        <video src="videos/gaming1.mp4"  muted loop aria-label="Gaming video edit 1"></video>
+        <p>Gaming Video 1</p>
+      </div>
+      <div class="video-card" data-category="anime">
+        <button class="close-btn">✖</button>
+        <video src="videos/anime1.mp4" muted loop></video>
+        <p>Anime Edit 1</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ✅ Testimonials -->
+  <section class="testimonials">
+    <h2>What Our Clients Say</h2>
+    <div class="testimonial-slider">
+      <div class="testimonial active">
+        <p>"Editkaro.in transformed our brand presence. Their edits are 🔥!"</p>
+        <h4>- Rahul, Brand Manager</h4>
+      </div>
+      <div class="testimonial">
+        <p>"The gaming edits were next-level. Our engagement doubled!"</p>
+        <h4>- Priya, Streamer</h4>
+      </div>
+      <div class="testimonial">
+        <p>"Professional, fast, and creative. Highly recommended!"</p>
+        <h4>- Aman, eCommerce Founder</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ Lightbox -->
+<div id="lightbox" class="hidden">
+  <button id="closeBtn">✖</button>
+  <video controls muted></video>
+</div>
+
+
+
+  <!-- ✅ Contact Form -->
+  <section class="contact">
+    <h2>Contact Us</h2>
+    <form action="https://formspree.io/f/yourFormID" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <textarea name="message" placeholder="Your Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- ✅ Footer -->
+  <footer>
+    <p>© 2025 Editkaro.in | Designed by Sneha Padma</p>
+  </footer>
+
+  <!-- ✅ Scripts -->
+  <script src="https://unpkg.com/locomotive-scroll/dist/locomotive-scroll.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

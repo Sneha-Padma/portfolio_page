@@ -1,0 +1,305 @@
+/* ========== GLOBAL STYLES ========== */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #111;
+  color: #fff;
+  cursor: none;
+}
+
+video {
+  width: 100%;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ========== CUSTOM CURSOR ========== */
+.cursor {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border: 2px solid white;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 0.2s ease;
+  z-index: 9999;
+}
+
+/* ========== HEADER & NAVIGATION ========== */
+header {
+  text-align: center;
+  padding: 1rem;
+  background: #222;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+nav button {
+  padding: 0.5rem 1rem;
+  background: #444;
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+nav button:hover {
+  background: #00bcd4;
+}
+
+/* ========== MOBILE MENU ========== */
+.menu-toggle {
+  display: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  #navMenu {
+    display: none;
+    flex-direction: column;
+    background: #222;
+    padding: 1rem;
+  }
+
+  #navMenu.active {
+    display: flex;
+  }
+}
+
+/* ========== HERO SECTION ========== */
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.bg-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+.hero-content {
+  z-index: 1;
+  max-width: 800px;
+  padding: 2rem;
+}
+
+.animated-text {
+  font-size: 3rem;
+  font-weight: bold;
+  animation: fadeInUp 1.5s ease-out forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== VIDEO GALLERY ========== */
+.video-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.video-card {
+  background: #333;
+  padding: 0.5rem;
+  border-radius: 8px;
+  position: relative;
+  transition: transform 0.3s ease;
+  flex: 1 1 250px; /* min width 250px, grow if space available */
+  max-width: 300px;
+}
+
+.video-card:hover {
+  transform: scale(1.05);
+}
+.video-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+.close-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: rgba(0,0,0,0.6);
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  border-radius: 50%;
+  padding: 2px 6px;
+}
+@media (max-width: 600px) {
+  #closeBtn {
+    font-size: 1.5rem;
+    top: 10px;
+    right: 10px;
+  }
+}
+/*==Lightbox==*/
+#lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+#lightbox.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#lightbox video:hover {
+  transform: scale(1.02);
+}
+
+/* Close button */
+#closeBtn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 2rem;
+  color: white;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 101;
+}
+
+#closeBtn:hover {
+  transform: scale(1.2);
+  color: #00bcd4;
+}
+
+
+/* ========== TESTIMONIALS ========== */
+.testimonials {
+  text-align: center;
+  padding: 2rem;
+  background: #222;
+  color: white;
+}
+
+.testimonial-slider {
+  position: relative;
+  max-width: 600px;
+  margin: auto;
+  overflow: hidden;
+}
+
+.testimonial {
+  display: none;
+  transition: opacity 0.5s ease;
+}
+
+.testimonial.active {
+  display: block;
+}
+
+/* ========== CONTACT FORM ========== */
+.contact {
+  padding: 2rem;
+  background: #111;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 400px;
+  margin: auto;
+  padding: 1rem;
+}
+
+input, textarea {
+  padding: 0.5rem;
+  border: none;
+  border-radius: 4px;
+  background: #222;
+  color: white;
+}
+
+button {
+  background: #00bcd4;
+  color: white;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #0097a7;
+}
+
+/* ========== SPLASH SCREEN ========== */
+#splash {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #000;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  z-index: 9999;
+}
+
+/* ========== FOOTER ========== */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: #222;
+}
+
+/* ========== SCROLL ANIMATIONS ========== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
