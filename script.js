@@ -176,3 +176,14 @@ fadeElements.forEach(el => observer.observe(el));
 window.addEventListener("load", () => {
   document.getElementById("splash").style.display = "none";
 });
+function doPost(e) {
+  var ss = SpreadsheetApp.openByUrl("https://script.google.com/macros/s/AKfycbwAR707t_82LWX4Prz5k1WT3D_gRig9jtkqCmFGfAlkVZSMrkEbm6rnjq8qN8vFRztE/exec"); // <--- Your Google Sheet URL
+  var sheet = ss.getSheetByName("Sheet1"); // Change if your sheet name is different
+  var data = JSON.parse(e.postData.contents);
+
+  // Example: if your form has name, email, message
+  sheet.appendRow([data.name, data.email, data.message, new Date()]);
+
+  return ContentService.createTextOutput(JSON.stringify({status: 'success'}))
+                        .setMimeType(ContentService.MimeType.JSON);
+}

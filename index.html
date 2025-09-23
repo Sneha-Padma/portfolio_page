@@ -7,23 +7,32 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <!-- ✅ Splash Screen -->
+ <body>
 <div id="splash">
   <h1>Loading...</h1>
 </div>
-
-<body>
-
-  
 
   <!-- ✅ Header -->
   <header>
     <h1>Editkaro.in</h1>
     <div class="menu-toggle" id="menuToggle">☰</div>
+    <!-- Page Links -->
+  <nav class="page-nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="team.html">Team</a>
+    <a href="contact.html">Contact</a>
+  </nav>
     <nav id="navMenu">
       <button data-filter="all" aria-pressed="true">All</button>
       <button data-filter="short" aria-pressed="false">Short-form</button>
       <button data-filter="gaming" aria-pressed="false">Gaming</button>
+      <button data-filter="long" aria-pressed="false">Long-form</button>
+      <button data-filter="football" aria-pressed="false">Football</button>
       <button data-filter="anime" aria-pressed="false">Anime</button>
+      <button data-filter="ads" aria-pressed="false">Ads</button>
+      <button data-filter="documentary" aria-pressed="false">Documentary</button>
+      <button data-filter="color" aria-pressed="false">Color Grading</button>
     </nav>
   </header>
 
@@ -39,23 +48,58 @@
   </section>
   <div class="cursor"></div>
 
+  <!-- ✅ Email Collector -->
+<section class="subscribe">
+  <h2>Stay Updated</h2>
+  <form id="subscribeForm">
+    <input type="email" name="email" placeholder="Enter your email" required />
+    <button type="submit">Subscribe</button>
+  </form>
+  <p id="subscribeMsg"></p>
+</section>
+
   <!-- ✅ Main Content -->
   <main>
     <section class="video-gallery">
     <div class="video-card" data-category="short">
       <button class="close-btn">✖</button>
         <video src="videos/short1.mp4" muted loop preload="metadata"></video>
-        <p>Short-form Video 1</p>
+        <p>Short-form Video </p>
       </div>
       <div class="video-card" data-category="gaming">
         <button class="close-btn">✖</button>
         <video src="videos/gaming1.mp4"  muted loop aria-label="Gaming video edit 1"></video>
-        <p>Gaming Video 1</p>
+        <p>Gaming Video </p>
       </div>
       <div class="video-card" data-category="anime">
         <button class="close-btn">✖</button>
         <video src="videos/anime1.mp4" muted loop></video>
-        <p>Anime Edit 1</p>
+        <p>Anime Edit </p>
+      </div>
+      <div class="video-card" data-category="long">
+        <button class="close-btn">✖</button>
+        <video src="videos/long.mp4" muted loop></video>
+        <p>Long-form</p>
+      </div>
+      <div class="video-card" data-category="football">
+        <button class="close-btn">✖</button>
+        <video src="videos/football.mp4" muted loop></video>
+        <p>Football</p>
+      </div>
+      <div class="video-card" data-category="ads">
+        <button class="close-btn">✖</button>
+        <video src="videos/ads.mp4" muted loop></video>
+        <p>Ads</p>
+      </div>
+      <div class="video-card" data-category="documentary">
+        <button class="close-btn">✖</button>
+        <video src="videos/documentary.mp4" muted loop></video>
+        <p>Documentary</p>
+      </div>
+      <div class="video-card" data-category="color">
+        <button class="close-btn">✖</button>
+        <video src="videos/color.mp4" muted loop></video>
+        <p>Color Grading</p>
       </div>
     </section>
   </main>
@@ -90,12 +134,15 @@
   <!-- ✅ Contact Form -->
   <section class="contact">
     <h2>Contact Us</h2>
-    <form action="https://formspree.io/f/yourFormID" method="POST">
+    <form id="contactForm">
       <input type="text" name="name" placeholder="Your Name" required />
       <input type="email" name="email" placeholder="Your Email" required />
+      <input type="tel" name="phone" placeholder="Your Phone" required />
       <textarea name="message" placeholder="Your Message" required></textarea>
       <button type="submit">Send</button>
-    </form>
+</form>
+<p id="contactMsg"></p>
+
   </section>
 
   <!-- ✅ Footer -->
